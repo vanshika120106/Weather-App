@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Weather App</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About This App</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Delhi</a></li>
+                            <li><a class="dropdown-item" href="#">Mumbai</a></li>
+                            <li><a class="dropdown-item" href="#">Banglore</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Ahmedabad</a></li>
+                        </ul>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link">Usage Guide</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search" onsubmit="event.preventDefault(); getWeather();">
+
+                    <input class="form-control me-2" id="cityInput" type="search" placeholder="Search City">
+
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <h1 class="my-4 text-center">Weather for Delhi</h1>
+        <main>
+            <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm border-primary">
+                        <div class="card-header py-3 text-bg-primary border-primary">
+                            <h4 class="my-0 fw-normal">Temperatures</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title"><small class="text-muted fw-light">Temperature Details</small>
+                            </h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Temperature is <span id="temp"></span></li>
+                                <li>Maximum Temperature is <span id="max_temp"></span></li>
+                                <li>Minimum Temperature is <span id="min_temp"></span></li>
+
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm border-primary">
+                        <div class="card-header py-3 text-bg-primary border-primary">
+                            <h4 class="my-0 fw-normal">Atmosphere</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title"><small class="text-muted fw-light">Air Conditions</small>
+                            </h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Cloud Coverage is <span id="cloud_pct"></span></li>
+                                <li>Feels Like is <span id="feels_like"></span></li>
+                                <li>Humidity is <span id="humidity"></span></li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm border-primary">
+                        <div class="card-header py-3 text-bg-primary border-primary">
+                            <h4 class="my-0 fw-normal">Wind & Rain</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title"><small class="text-muted fw-light">Weather Details</small>
+                            </h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Rainfall is <span id="rainfall"></span></li>
+                                    <li>Wind Speed is <span id="wind_speed"></span></li>
+                                    <li>Wind Direction is <span id="wind_degrees"></span></li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="display-6 text-center mb-4">Weather of other common places</h2>
+
+            <div class="table-responsive">
+                <table class="table text-center">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">City</th>
+                            <th scope="col">Cloud Coverage (%)</th>
+                            <th scope="col">Feels Like (°C)</th>
+                            <th scope="col">Humidity (%)</th>
+                            <th scope="col">Max Temp (°C)</th>
+                            <th scope="col">Min Temp (°C)</th>
+                            <th scope="col">Sunrise</th>
+                            <th scope="col">Sunset</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+                        <tr>
+
+                            <th scope="row" class="text-center">Shanghai</th>
+                            <td id="sh_cloud"></td>
+                            <td id="sh_feels"></td>
+                            <td id="sh_humidity"></td>
+                            <td id="sh_max"></td>
+                            <td id="sh_min"></td>
+                            <td id="sh_sunrise"></td>
+                            <td id="sh_sunset"></td>
+
+                        </tr>
+
+
+                        <tr>
+                            <th scope="row" class="text-center">Boston</th>
+
+                            <td id="bo_cloud"></td>
+                            <td id="bo_feels"></td>
+                            <td id="bo_humidity"></td>
+                            <td id="bo_max"></td>
+                            <td id="bo_min"></td>
+                            <td id="bo_sunrise"></td>
+                            <td id="bo_sunset"></td>
+
+
+                        </tr>
+
+                        <tr>
+                            <th scope="row" class="text-center">Lucknow</th>
+                            <td id="lu_cloud"></td>
+                            <td id="lu_feels"></td>
+                            <td id="lu_humidity"></td>
+                            <td id="lu_max"></td>
+                            <td id="lu_min"></td>
+                            <td id="lu_sunrise"></td>
+                            <td id="lu_sunset"></td>
+
+                        </tr>
+
+
+                        <tr>
+                            <th scope="row" class="text-center">Kolkata</th>
+                            <td id="ko_cloud"></td>
+                            <td id="ko_feels"></td>
+                            <td id="ko_humidity"></td>
+                            <td id="ko_max"></td>
+                            <td id="ko_min"></td>
+                            <td id="ko_sunrise"></td>
+                            <td id="ko_sunset"></td>
+
+                        </tr>
+                        <tr>
+
+                            <th scope="row" class="text-center">Ahmedabad</th>
+                            <td id="ah_cloud"></td>
+                            <td id="ah_feels"></td>
+                            <td id="ah_humidity"></td>
+                            <td id="ah_max"></td>
+                            <td id="ah_min"></td>
+                            <td id="ah_sunrise"></td>
+                            <td id="ah_sunset"></td>
+
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
